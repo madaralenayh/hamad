@@ -323,19 +323,11 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px;background:var(-
         <p>سواء كنت مريضًا عشت التجربة، أو طبيبًا رافق مرضاه، أو قريبًا كان جنبهم. اكتب لنا باختصار ونتواصل معك.&#8207;</p>
         <p class="note">نحترم خصوصيتك. ما ننشر أي قصة إلا بموافقتك الصريحة.&#8207;</p>
       </div>
-      <form id="guestForm" name="guest" method="POST" data-netlify="true" netlify-honeypot="bot">
-        <input type="hidden" name="form-name" value="guest">
-        <p hidden><label>لا تعبّئ هذا <input name="bot"></label></p>
-        <div class="fld"><label for="g-name">الاسم</label><input id="g-name" name="name" required autocomplete="name" placeholder="مثال: سارة"></div>
-        <div class="fld"><label for="g-role">أنا</label><select id="g-role" name="role"><option>مريض أو متعافٍ</option><option>طبيب أو ممارس صحي</option><option>قريب أو مرافق</option></select></div>
-        <div class="fld full"><label for="g-contact">رقم الجوال أو البريد</label><input id="g-contact" name="contact" required placeholder="05xxxxxxxx" dir="ltr" style="text-align:right"></div>
-        <div class="fld full"><label for="g-story">قصتك باختصار</label><textarea id="g-story" name="story" required placeholder="وش صار؟ ووش الشي اللي تتمنى الناس تعرفه؟"></textarea></div>
-        <div class="fld full" style="flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px">
-          <span class="note">بإرسالك توافق على تواصل فريق فذ معك.&#8207;</span>
-          <button class="btn btn-ember" type="submit">أرسل قصتي <span class="dia" style="background:var(--night)"></span></button>
-        </div>
-        <div class="done" id="gDone" hidden><span class="dia"></span><span>وصلتنا قصتك، شكرًا لثقتك. بنتواصل معك قريبًا.&#8207;</span></div>
-      </form>
+      <div style="display:flex;flex-direction:column;gap:18px;align-items:flex-start;justify-content:center;position:relative">
+        <p style="color:var(--sand);font-weight:300;font-size:19px;max-width:28em">أرسل لنا رسالة مباشرة على إنستقرام: اسمك، وهل أنت مريض أو طبيب أو مرافق، وقصتك باختصار.&#8207;</p>
+        <a class="btn btn-ember" href="https://ig.me/m/fthmedia26" target="_blank" rel="noopener">راسلنا على إنستقرام <span class="dia" style="background:var(--night)"></span></a>
+        <span class="note" style="direction:ltr">@fthmedia26</span>
+      </div>
     </div>
   </section>
 
@@ -344,7 +336,7 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px;background:var(-
       <div class="partner">
         <div class="glow" aria-hidden="true"></div>
         <div><span class="lat" style="color:var(--sand)">Partners</span><h2 style="margin-top:10px">الرعاية <em>والشراكات</em></h2><p>للمستشفيات والجهات الصحية والعلامات اللي تشاركنا القيم: محتوى موثوق يحترم المريض والطبيب.&#8207;</p></div>
-        <a class="btn btn-ember" href="#guest">تواصل معنا</a>
+        <a class="btn btn-ember" href="https://ig.me/m/fthmedia26" target="_blank" rel="noopener">تواصل معنا</a>
       </div>
     </div>
   </section>
@@ -362,11 +354,6 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px;background:var(-
     </div>
     <p class="disc"><span class="dia"></span>المحتوى توعوي ولا يغني عن استشارة الطبيب.&#8207;</p>
     <div class="legal">
-      <div class="cr">
-        <span>منصة فذ مملوكة لـ <b style="direction:rtl">مؤسسة اركان الاتحاد التجارية</b></span>
-        <span>الرقم الوطني الموحد: <b>7004735176</b></span>
-        <span>الكيان: مؤسسة · السجل نشط</span>
-      </div>
       <span>© <span id="yr">2026</span> فذ · FTH Podcast. جميع الحقوق محفوظة.&#8207;</span>
     </div>
   </div>
@@ -382,12 +369,7 @@ const SOCIAL = {
 document.querySelectorAll('[data-social]').forEach(a => { const u = SOCIAL[a.dataset.social]; if (u) a.href = u; });
 document.getElementById('yr').textContent = new Date().getFullYear();
 
-const f = document.getElementById('guestForm');
-f.addEventListener('submit', async e => {
-  e.preventDefault();
-  try {
-    if (location.protocol.startsWith('http') && !/claude\./.test(location.hostname)) {
-      await fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(f)).toString()});
+
     }
   } catch (_) {}
   f.querySelectorAll('.fld').forEach(x => x.hidden = true);
